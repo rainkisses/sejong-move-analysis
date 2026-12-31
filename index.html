@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>세종 이사 후보 분석</title><meta name="theme-color" content="#123c33"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;background:#f4f7f5;color:#17231f;word-break:keep-all}header{background:linear-gradient(135deg,#123c33,#1d6a58);color:#fff;padding:28px 18px 22px}header h1{margin:0 0 8px;font-size:30px}header p{margin:4px 0;opacity:.92;line-height:1.55}.wrap{max-width:1180px;margin:auto;padding:16px}nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dce6e1;padding:10px;display:flex;gap:8px;overflow:auto}nav button,.chip{border:1px solid #b9cec6;background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;white-space:nowrap;cursor:pointer}nav button.on,.chip.on{background:#17634f;color:#fff}.card{background:#fff;border:1px solid #dce6e1;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #123c3312}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.area{margin:0}.area h3{font-size:24px;margin:0}.badge{display:inline-block;background:#e7f3ee;color:#17634f;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:800;margin:3px 2px}.price{font-size:28px;font-weight:900;color:#123c33}.bar{height:12px;background:#e7efec;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e9b7a,#f2b544)}dl{display:grid;grid-template-columns:82px 1fr;gap:7px 10px;line-height:1.5}dt{font-weight:800;color:#48645a}dd{margin:0}.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.links a{text-decoration:none;background:#eef6f3;color:#145c49;border:1px solid #c9ddd5;padding:9px 11px;border-radius:10px;font-weight:800;font-size:14px}.links a.map{background:#03c75a;color:#fff;border-color:#03c75a}.tablewrap{overflow:auto}table{border-collapse:collapse;min-width:900px;width:100%}th,td{border-bottom:1px solid #e1eae6;padding:11px;text-align:left;vertical-align:top}th{background:#edf5f1}.note{color:#5b6f68;line-height:1.65}.rank{font-size:42px;font-weight:900;color:#d99a20}select,input{font-size:16px;padding:11px;border:1px solid #b9cec6;border-radius:10px;background:#fff}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hidden{display:none}@media(max-width:640px){header h1{font-size:25px}.wrap{padding:10px}.grid{grid-template-columns:1fr}dl{grid-template-columns:74px 1fr}}
+</style></head><body>
+<header><h1>세종 이사 후보 분석</h1><p>출퇴근버스 5·6호차 정류장 주변 11개 동네를 가격·교통·상권·학군·의료로 비교했어요.</p><p><b>기준일 2026-12-31</b> · 전용 84㎡ 실거래 중심 · 호가는 현재 유효성을 확정할 수 없어 제외</p></header>
+<nav id="tabs"><button data-t="home" class="on">한눈에</button><button data-t="areas">동네별 상세</button><button data-t="compare">비교표</button><button data-t="check">현장 체크</button></nav>
+<main class="wrap">
+<section id="home">
+<div class="card"><h2>먼저 볼 5곳</h2><div class="grid" id="top5"></div></div>
+<div class="card"><h2>가격 한눈에</h2><p class="note">막대는 84㎡ 매매 중간값 또는 대표 단지 실거래 수준입니다. 같은 동에서도 단지에 따라 1억~2억원 차이가 납니다.</p><div id="chart"></div></div>
+<div class="card"><h2>조건별 추천</h2><dl>
+<dt>가성비</dt><dd><b>고운동·한솔동</b> — 고운 4.5억, 한솔 5.3억 중간값</dd>
+<dt>균형형</dt><dd><b>종촌동·소담동·대평동</b> — 생활 편의와 가격의 균형</dd>
+<dt>학원·상권</dt><dd><b>새롬동·다정동</b> — 학원 밀도는 높지만 대장 단지는 비쌈</dd>
+<dt>의료·행정</dt><dd><b>도담동·보람동</b> — 종합병원 또는 시청·교육청 중심</dd>
+<dt>녹지</dt><dd><b>반곡동·집현동</b> — 연구단지·녹지, 상권은 약한 편</dd></dl></div>
+</section>
+<section id="areas" class="hidden">
+<div class="card controls"><b>예산</b><button class="chip on" data-max="99">전체</button><button class="chip" data-max="5.5">5.5억 이하</button><button class="chip" data-max="6.5">6.5억 이하</button><button class="chip" data-max="7.5">7.5억 이하</button>
+<select id="sort"><option value="rank">추천순</option><option value="price">가격 낮은순</option><option value="bus">버스 늦게 타는순</option></select></div>
+<div class="grid" id="areaGrid"></div></section>
+<section id="compare" class="hidden"><div class="card"><h2>11개 동네 비교표</h2><div class="tablewrap"><table><thead><tr><th>동네</th><th>버스</th><th>84㎡ 매매</th><th>84㎡ 전세</th><th>교통</th><th>상권·생활</th><th>학교</th><th>약점</th></tr></thead><tbody id="tbody"></tbody></table></div></div></section>
+<section id="check" class="hidden"><div class="card"><h2>현장 체크리스트</h2><div id="checks"></div></div>
+<div class="card"><h2>출처와 주의</h2><p class="note">동별 최근 90일 중간값은 2026-12-29 집계 자료, 단지 가격은 국토교통부 실거래 신고자료 기반 공개사이트 대조, 상권·학교·의료는 세종시·교육청·공공데이터와 2026-12-30 생활정보 집계를 사용했습니다. 실거래 신고 시차로 2026년 12월 계약분은 일부 누락될 수 있고, 전세 중간값에는 갱신계약이 포함될 수 있습니다. 계약 전 네이버부동산 매물, 호갱노노·아실 실거래, 국토교통부 원자료를 다시 대조하세요.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://estateinsight.co.kr/monthly-market-report/sejong-city-2026-12/">가격 집계 출처</a><a target="_blank" rel="noopener" href="https://rt.molit.go.kr/">국토교통부 실거래</a><a target="_blank" rel="noopener" href="https://www.data.go.kr/data/15013854/fileData.do">대형마트 공공데이터</a></div></div></section>
+<p class="note" style="text-align:center">세종 이사 후보 분석 · v1 · 2026-12-31</p>
+</main>
+<script>
+const A=[
+{name:"종촌동",rank:1,bus:"5호차 08:00",busMin:480,price:5.3,priceTxt:"5.3억 중간값",jeonse:"2.5억 · 전세가율 48.0%",complex:"가재12단지 5.95억 · 가재9단지 5.65억",traffic:"B5·M1, BRT 본선 직접 정차 없음",life:"CGV·하나로마트·의원 34곳",school:"초2·중1·고1, 제1학군",weak:"BRT 본선 약함",verdict:"가격 대비 생활 편의가 가장 무난"},
+{name:"소담동",rank:2,bus:"6호차 08:08",busMin:488,price:6.5,priceTxt:"6억대 중반부터",jeonse:"동 전체 중간값 확인 불가",complex:"새샘1단지 6.35억 · 새샘3단지 최근 7.35억",traffic:"BRT B0·B1·B4·B5·B7",life:"노브랜드·싱싱장터 소담점·학원 137곳 집계",school:"초2·중2·고1, 제3학군",weak:"6억대 중반 이상",verdict:"학원·상권·BRT 균형, 남부 1순위"},
+{name:"대평동",rank:3,bus:"6호차 08:16",busMin:496,price:5.9,priceTxt:"해들마을 5.9억 안팎",jeonse:"동 전체 중간값 확인 불가",complex:"해들2단지 최근 12개월 5.925억",traffic:"BRT 6개 노선·세종터미널",life:"코스트코·세종터미널·다이소",school:"초1·중1, 고등학교 없음, 제3학군",weak:"고교 부재·약국 적음",verdict:"코스트코·터미널·늦은 버스 탑승"},
+{name:"고운동",rank:4,bus:"5호차 07:45~07:54",busMin:465,price:4.5,priceTxt:"4.5억 중간값",jeonse:"2.5억 · 전세가율 55.2%",complex:"가락7단지 2026년 중간값 4.59억",traffic:"B5·반석역 광역버스",life:"다이소 세종본점·마트/편의점 23곳·고운뜰공원",school:"초5·중2·고2, 제1학군",weak:"BRT 본선 없음·아침 버스 이름",verdict:"예산을 낮출 때 1순위"},
+{name:"새롬동",rank:5,bus:"5호차 08:10~08:12",busMin:490,price:6.5,priceTxt:"단지별 6.5억~9.4억",jeonse:"동 전체 중간값 확인 불가",complex:"새뜸1단지 6.5억 · 새뜸3단지 8.3억 · 새뜸10단지 9.4억",traffic:"BRT 본선 인접, 단지별 거리 차이 큼",life:"가게 561곳·학원/교습소 130곳·의원 27곳",school:"초3·중2·고1, 제2학군",weak:"대장 단지 8억~9억대",verdict:"학원 중시, 새뜸1단지급부터"},
+{name:"한솔동",rank:6,bus:"5호차 08:15~08:17",busMin:495,price:5.3,priceTxt:"5.3억 중간값",jeonse:"2.5억 · 전세가율 46.6%",complex:"첫마을5단지 4.5억 · 첫마을7단지 5.45억",traffic:"BRT 본선·M1",life:"이마트 세종점 인접·금강·백제고분역사공원",school:"초3·중1·고1, 제2학군",weak:"의원 2곳·첫마을 연식",verdict:"늦게 타고 이마트·BRT 가까움"},
+{name:"보람동",rank:7,bus:"6호차 08:09~08:14",busMin:489,price:6.5,priceTxt:"6.5억 중간값",jeonse:"3.2억 · 전세가율 48.4%",complex:"호려울8단지 6.35억 · 호려울5단지 7.89억",traffic:"BRT 5개 노선",life:"시청·교육청·세무서·경찰서·의원 25곳",school:"초2·중1·고1, 제3학군",weak:"고가 단지 7억대 후반",verdict:"행정중심·BRT·늦은 탑승"},
+{name:"다정동",rank:8,bus:"5호차 08:05",busMin:485,price:7.1,priceTxt:"7.1억 중간값",jeonse:"3.2억 · 전세가율 45.4%",complex:"가온4단지 최근 1년 7.62억 · 가온5단지 6.7억",traffic:"BRT 본선 B0·B1·B2·B3·B7",life:"의원 21곳·다정중앙로 상가·보습학원 49곳",school:"초3·중2·고1, 제2학군",weak:"가격 높은 편",verdict:"BRT·학교·의원 균형"},
+{name:"도담동",rank:9,bus:"5호차 07:35~07:41",busMin:455,price:5.9,priceTxt:"5.9억 중간값",jeonse:"2.7억 · 전세가율 45.9%",complex:"도램10단지 7.15억 · 도램1단지 최근 5.5억",traffic:"BRT B0·B1·B2·B3·B7",life:"세종충남대병원·싱싱장터 도담점·정부청사 인접",school:"초·중·고 각 2곳, 제1학군",weak:"버스 가장 이름·상권 작음",verdict:"종합병원 있는 유일한 권역"},
+{name:"반곡동",rank:10,bus:"6호차 08:00~08:04",busMin:480,price:6.8,priceTxt:"6.8억 중간값",jeonse:"3.1억 · 전세가율 45.7%",complex:"수루배3단지 최근 6.1억~7억",traffic:"B0·B5·B7",life:"국책연구단지·괴화산·삼성천 녹지",school:"초2·중1·고1, 제4학군",weak:"상권·학원 작음",verdict:"연구단지·녹지 우선"},
+{name:"집현동",rank:11,bus:"6호차 07:50~07:55",busMin:470,price:5.9,priceTxt:"새나루 5.7억~5.95억",jeonse:"동 전체 중간값 확인 불가",complex:"새나루1단지 5.95억 · 새나루3단지 5.73억",traffic:"B5·B7 등",life:"새나루마을·반곡 연구단지 인접",school:"반곡·집현 제4학군",weak:"상권 자료 부족·버스 이름",verdict:"반곡보다 싸게 녹지권"}
+];
+const enc=encodeURIComponent;
+function links(a){const q=enc("세종 "+a.name+" 아파트");return `<div class="links">
+<a class="map" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버지도</a>
+<a target="_blank" rel="noopener" href="https://m.land.naver.com/search/result/${q}">네이버부동산</a>
+<a target="_blank" rel="noopener" href="https://hogangnono.com/">호갱노노에서 “세종 ${a.name}” 검색</a>
+<a target="_blank" rel="noopener" href="https://asil.kr/">아실에서 “세종 ${a.name}” 검색</a>
+<a target="_blank" rel="noopener" href="https://rt.molit.go.kr/">국토부 실거래</a></div>`}
+function card(a){return `<article class="card area"><span class="badge">추천 ${a.rank}순위</span><span class="badge">${a.bus}</span><h3>${a.name}</h3><p><b>${a.verdict}</b></p><div class="price">${a.priceTxt}</div><div class="bar"><i style="width:${Math.min(100,a.price/9.4*100)}%"></i></div>
+<dl><dt>전세</dt><dd>${a.jeonse}</dd><dt>대표 단지</dt><dd>${a.complex}</dd><dt>교통</dt><dd>${a.traffic}</dd><dt>상권·생활</dt><dd>${a.life}</dd><dt>학교</dt><dd>${a.school}</dd><dt>약점</dt><dd>${a.weak}</dd></dl>${links(a)}</article>`}
+let max=99;
+function render(){let list=A.filter(a=>a.price<=max);const s=document.getElementById('sort').value;
+list.sort((x,y)=>s==='price'?x.price-y.price:s==='bus'?y.busMin-x.busMin:x.rank-y.rank);
+document.getElementById('areaGrid').innerHTML=list.map(card).join('')||'<div class="card">조건에 맞는 동네가 없어요.</div>'}
+document.getElementById('top5').innerHTML=A.slice(0,5).map(a=>`<div class="card" style="margin:0"><div class="rank">${a.rank}</div><h3>${a.name}</h3><p><b>${a.priceTxt}</b></p><p>${a.verdict}</p><p class="note">${a.bus} 탑승</p>${links(a)}</div>`).join('');
+document.getElementById('chart').innerHTML=[...A].sort((a,b)=>a.price-b.price).map(a=>`<p><b>${a.name}</b> ${a.priceTxt}</p><div class="bar"><i style="width:${a.price/9.4*100}%"></i></div>`).join('');
+document.getElementById('tbody').innerHTML=A.map(a=>`<tr><td><b>${a.name}</b></td><td>${a.bus}</td><td>${a.priceTxt}</td><td>${a.jeonse}</td><td>${a.traffic}</td><td>${a.life}</td><td>${a.school}</td><td>${a.weak}</td></tr>`).join('');
+const checks=["출근버스 정류장까지 실제 도보 시간 재기","아침 7~8시와 밤 10시 이후 동네 분위기 보기","단지 주차·엘리베이터·층간소음 확인","학교 배정과 학원 이동 동선 확인","마트·병원·약국을 걸어서 이용해 보기","네이버부동산 호가와 호갱노노·아실 실거래 대조","전세는 보증보험 가능 여부와 등기부 확인","관리비·난방 방식·수리 상태 확인"];
+document.getElementById('checks').innerHTML=checks.map((c,i)=>`<p><label><input type="checkbox" data-c="${i}"> ${c}</label></p>`).join('');
+document.querySelectorAll('#checks input').forEach(el=>{el.checked=localStorage.getItem('sejong-check-'+el.dataset.c)==='1';el.onchange=()=>localStorage.setItem('sejong-check-'+el.dataset.c,el.checked?'1':'0')});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['home','areas','compare','check'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.t));scrollTo(0,0)});
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));max=+b.dataset.max;render()});
+document.getElementById('sort').onchange=render;render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
