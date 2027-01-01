@@ -101,7 +101,7 @@ input[type=range]{width:100%} .calc{display:grid;grid-template-columns:repeat(au
 <section id="check" class="hidden"><div class="card"><h2>현장 체크리스트</h2><div id="checks"></div></div>
 <div class="card"><h2>출처와 주의</h2><p class="note">동별 최근 90일 중간값은 2026-12-29 집계 자료, 단지 가격은 국토교통부 실거래 신고자료 기반 공개사이트 대조, 상권·학교·의료는 세종시·교육청·공공데이터와 2026-12-30 생활정보 집계를 사용했습니다. 실거래 신고 시차로 2026년 12월 계약분은 일부 누락될 수 있고, 전세 중간값에는 갱신계약이 포함될 수 있습니다. 계약 전 네이버부동산 매물, 호갱노노·아실 실거래, 국토교통부 원자료를 다시 대조하세요.</p>
 <div class="links"><a target="_blank" rel="noopener" href="https://estateinsight.co.kr/monthly-market-report/sejong-city-2026-12/">가격 집계 출처</a><a target="_blank" rel="noopener" href="https://rt.molit.go.kr/">국토교통부 실거래</a><a target="_blank" rel="noopener" href="https://www.data.go.kr/data/15013854/fileData.do">대형마트 공공데이터</a></div></div></section>
-<p class="note" style="text-align:center">세종 이사 후보 분석 · v5 · 2027-01-01</p>
+<p class="note" style="text-align:center">세종 이사 후보 분석 · v6 · 2027-01-01</p>
 </main>
 <script>
 const A=[
@@ -130,7 +130,7 @@ let max=99;
 function render(){let list=A.filter(a=>a.price<=max);const s=document.getElementById('sort').value;
 list.sort((x,y)=>s==='price'?x.price-y.price:s==='bus'?y.busMin-x.busMin:x.rank-y.rank);
 document.getElementById('areaGrid').innerHTML=list.map(card).join('')||'<div class="card">조건에 맞는 동네가 없어요.</div>'}
-document.getElementById('top5').innerHTML=A.slice(0,5).map(a=>`<div class="card" style="margin:0"><div class="rank">${a.rank}</div><h3>${a.name}</h3><p><b>${a.priceTxt}</b></p><p>${a.verdict}</p><p class="note">${a.bus} 탑승</p>${links(a)}</div>`).join('');
+document.getElementById('top5').innerHTML=A.slice(0,5).map(a=>`<div class="card" style="margin:0"><div class="rank">${a.rank}</div><h3>${a.name}</h3><p>매매 <b>${a.priceTxt}</b></p><p>전세 <b>${a.jeonse}</b></p><p>${a.verdict}</p>${links(a)}</div>`).join('');
 document.getElementById('chart').innerHTML=[...A].sort((a,b)=>a.price-b.price).map(a=>`<p><b>${a.name}</b> ${a.priceTxt}</p><div class="bar"><i style="width:${a.price/9.4*100}%"></i></div>`).join('');
 document.getElementById('tbody').innerHTML=A.map(a=>`<tr><td><b>${a.name}</b></td><td>${a.bus}</td><td>${a.priceTxt}</td><td>${a.jeonse}</td><td>${a.traffic}</td><td>${a.life}</td><td>${a.school}</td><td>${a.weak}</td></tr>`).join('');
 const checks=["출근버스 정류장까지 실제 도보 시간 재기","아침 7~8시와 밤 10시 이후 동네 분위기 보기","단지 주차·엘리베이터·층간소음 확인","학교 배정과 학원 이동 동선 확인","마트·병원·약국을 걸어서 이용해 보기","네이버부동산 호가와 호갱노노·아실 실거래 대조","전세는 보증보험 가능 여부와 등기부 확인","관리비·난방 방식·수리 상태 확인"];
